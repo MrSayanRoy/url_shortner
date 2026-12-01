@@ -15,15 +15,24 @@ connectToMongoDB("mongodb://localhost:27017/short-url")
 // Middleware
 app.use(express.json());
 
-app.get('/test', (req, res) => {
-    return res.end("<h1> Hey from server</h1>");
+app.get('/test', async (req, res) => {
+    const allUrls = await URL.find({});
+    return res.end(`
+        <html>
+        <head></head>
+        <body>
+        <ol>
+        ${allUrls.map(url => `<li>${url.shortId} - ${url.redirectUrl} - ${url.visitHistory.length}</li>`).join('')}
+        </ol>
+        </body>
+        </html>`);
 });
 
 // Routes
 app.use("/url", urlRoute);
 
 // Redirect Route
-app.get("/:shortId", async (req, res) => {
+app.get("/url/:shortId", async (req, res) => {
 
     const shortId = req.params.shortId;
 
