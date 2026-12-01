@@ -15,6 +15,10 @@ connectToMongoDB("mongodb://localhost:27017/short-url")
 // Middleware
 app.use(express.json());
 
+app.get('/test', (req, res) => {
+    return res.end("<h1> Hey from server</h1>");
+});
+
 // Routes
 app.use("/url", urlRoute);
 
