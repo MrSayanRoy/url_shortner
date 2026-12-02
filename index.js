@@ -1,4 +1,4 @@
-
+const path = require('path');
 const express = require("express");
 const { connectToMongoDB } = require("./connect");
 const urlRoute = require("./routes/url");
@@ -12,20 +12,15 @@ const PORT = 3000;
 connectToMongoDB("mongodb://localhost:27017/short-url")
     .then(() => console.log("MongoDB connected"));
 
+app.set("view engine", "ejs");
+app.set('views', path.resolve("./views"));
+
 // Middleware
 app.use(express.json());
 
 app.get('/test', async (req, res) => {
     const allUrls = await URL.find({});
-    return res.end(`
-        <html>
-        <head></head>
-        <body>
-        <ol>
-        ${allUrls.map(url => `<li>${url.shortId} - ${url.redirectUrl} - ${url.visitHistory.length}</li>`).join('')}
-        </ol>
-        </body>
-        </html>`);
+    return res.render('home')
 });
 
 // Routes
