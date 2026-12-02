@@ -20,7 +20,9 @@ app.use(express.json());
 
 app.get('/test', async (req, res) => {
     const allUrls = await URL.find({});
-    return res.render('home')
+    return res.render('home', {
+        urls: allUrls,
+    });
 });
 
 // Routes
