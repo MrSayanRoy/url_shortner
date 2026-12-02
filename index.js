@@ -1,5 +1,6 @@
 const path = require('path');
 const express = require("express");
+const staticRoute = require("./routes/staticRouter");
 const { connectToMongoDB } = require("./connect");
 const urlRoute = require("./routes/url");
 
@@ -17,13 +18,10 @@ app.set('views', path.resolve("./views"));
 
 // Middleware
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
-app.get('/test', async (req, res) => {
-    const allUrls = await URL.find({});
-    return res.render('home', {
-        urls: allUrls,
-    });
-});
+// Static Routes
+app.use("/", staticRoute);
 
 // Routes
 app.use("/url", urlRoute);
