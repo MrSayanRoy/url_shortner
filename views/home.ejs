@@ -9,13 +9,22 @@
 
 <body>
     <h1>Welcome to URL Shortener</h1>
-    <div>
-        <form method="POST" action="/url/">
-            <label>Enter your original URL :</label>
-            <input type="text" name="url" placeholder="https://example.com" />
-            <button type="submit">Generate</button>
-        </form>
-    </div>
+    <% if (locals.id) { %>
+        <p>
+            URL Generated:
+            <a href="/url/<%= id %>" target="_blank">
+                http://localhost:3000/url/<%= id %>
+            </a>
+        </p>
+
+        <% } %>
+            <div>
+                <form method="POST" action="/url/">
+                    <label>Enter your original URL :</label>
+                    <input type="text" name="url" placeholder="https://example.com" />
+                    <button type="submit">Generate</button>
+                </form>
+            </div>
 </body>
 
 </html>
