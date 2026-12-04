@@ -1,8 +1,10 @@
 const path = require('path');
 const express = require("express");
-const staticRoute = require("./routes/staticRouter");
 const { connectToMongoDB } = require("./connect");
+
 const urlRoute = require("./routes/url");
+const staticRoute = require("./routes/staticRouter");
+const userRoute = require('./routes/user');
 
 const URL = require("./models/url");
 
@@ -25,6 +27,7 @@ app.use("/", staticRoute);
 
 // Routes
 app.use("/url", urlRoute);
+app.use("/user", userRoute);
 
 // Redirect Route
 app.get("/url/:shortId", async (req, res) => {

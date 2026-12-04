@@ -1,6 +1,10 @@
 async function handleUserSignUp(req, res){
-    const {} = req.body;
+    const {  name, email, password } = req.body;
     await User.create({
         name,email,password,
     });
+    return res.render("home");
 }
+module.exports = {
+    handleUserSignUp,
+};
