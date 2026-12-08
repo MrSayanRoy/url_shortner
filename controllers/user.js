@@ -1,12 +1,22 @@
 const User = require("../models/user");
-async function handleUserSignUp(req, res){
-    const {  name, email, password } = req.body;
+async function handleUserSignUp(req, res) {
+    const { name, email, password } = req.body;
     await User.create({
-        name,email,password,
+        name, email, password,
     });
-    return res.render("home",{
-        urls: []
+    return res.redirect("/");
+
+}
+
+async function handleUserLogin(req, res) {
+    const { email, password } = req.body;
+    const user = await User.findone({
+        email, password,
     });
+    if (!user) return res.render("login", {
+        error: "Invalid UserName or Password",
+    });
+    return res.redirect("/");
 }
 module.exports = {
     handleUserSignUp,
